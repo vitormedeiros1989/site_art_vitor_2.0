@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Emissão de ART para Reformas | Eng. Vitor Medeiros – CREA-SP 5069903220</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Emissão de ART para reformas em São Paulo. Atendimento rápido via WhatsApp por Eng. Vitor Medeiros, CREA-SP 5069903220." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Emissão de ART para Reformas</h1>
+      <p>Serviço profissional por Eng. Vitor Medeiros, CREA-SP 5069903220.</p>
+      <ul class="badges">
+        <li>Reformas residenciais e comerciais</li>
+        <li>Atendimento em todo o estado de São Paulo</li>
+        <li>Orientação técnica e prazos claros</li>
+      </ul>
+      <a class="whatsapp-cta" id="waTop" target="_blank" rel="noopener">
+        Falar no WhatsApp
+      </a>
+      <small class="note">Resposta rápida em horário comercial.</small>
+    </div>
+  </header>
+
+  <main>
+    <section class="container">
+      <h2>Como funciona</h2>
+      <ol class="steps">
+        <li>Converse comigo pelo WhatsApp sobre sua reforma.</li>
+        <li>Envie os dados e documentos básicos (quando necessário).</li>
+        <li>Eu emito a ART no CREA-SP e envio o comprovante.</li>
+      </ol>
+    </section>
+
+    <section class="container grid">
+      <div>
+        <h3>O que está incluso</h3>
+        <ul>
+          <li>Validação do escopo da reforma</li>
+          <li>Orientação sobre a ART aplicável</li>
+          <li>Emissão da ART no CREA-SP</li>
+          <li>Envio do comprovante ao cliente</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Quando a ART é necessária?</h3>
+        <p>
+          Em reformas que envolvam responsabilidade técnica de engenheiro, a ART é
+          documento obrigatório. Em dúvida? Me chame no WhatsApp e eu te oriento.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta container">
+      <h2>Pronto para solicitar sua ART?</h2>
+      <p>Atendo reformas em São Paulo (capital e interior).</p>
+      <a class="whatsapp-cta" id="waMid" target="_blank" rel="noopener">
+        Iniciar conversa no WhatsApp
+      </a>
+    </section>
+
+    <section class="container faq">
+      <h2>Perguntas frequentes</h2>
+      <details>
+        <summary>Qual o prazo para emissão?</summary>
+        <p>Normalmente em até 1–2 dias úteis após o envio dos dados completos.</p>
+      </details>
+      <details>
+        <summary>Quais documentos posso precisar?</summary>
+        <p>Dados do imóvel, escopo da reforma e, se houver, contrato/orçamento. Eu te guio pelo WhatsApp.</p>
+      </details>
+      <details>
+        <summary>Atende fora de São Paulo?</summary>
+        <p>Neste site, o serviço está focado no CREA-SP.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Eng. Vitor Medeiros</strong><br />
+        CREA-SP 5069903220<br />
+        São Paulo – SP
+      </div>
+      <div>
+        <a href="terms.html">Termos e Privacidade</a><br />
+        <a id="waBottom" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="container fineprint">
+      <small>
+        Aviso: A emissão oficial é realizada no sistema do CREA-SP por engenheiro habilitado.
+        Este site facilita o contato e a prestação do serviço profissional.
+      </small>
+    </div>
+  </footer>
+
+  <script>
+    // Contato somente WhatsApp
+    const WHATSAPP_NUMBER = '5511920125963';
+    const DEFAULT_MSG = 'Olá, Eng. Vitor! Preciso de ART para reforma em SP.%0A%0A' +
+      '• Endereço do imóvel (bairro/cidade): %0A' +
+      '• Escopo da reforma (ex.: demolição/parede, elétrica/hidráulica, etc.): %0A' +
+      '• Prazo desejado para a emissão/obra: %0A' +
+      '• Nome/contato: ';
+
+    function buildWaLink(msg = DEFAULT_MSG) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    }
+
+    document.getElementById('waTop').href = buildWaLink();
+    document.getElementById('waMid').href = buildWaLink();
+    document.getElementById('waBottom').href = buildWaLink();
+
+    // UTM (se houver)
+    const params = new URLSearchParams(window.location.search);
+    const utmBits = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content']
+      .map(k => params.get(k))
+      .filter(Boolean)
+      .map(v => `(${v})`).join(' ');
+
+    if (utmBits) {
+      const personalized = 'Olá, Eng. Vitor! Preciso de ART para reforma em SP.%0A%0A' +
+        '• Endereço do imóvel (bairro/cidade): %0A' +
+        '• Escopo da reforma (ex.: demolição/parede, elétrica/hidráulica, etc.): %0A' +
+        '• Prazo desejado para a emissão/obra: %0A' +
+        '• Nome/contato: %0A%0A' +
+        `Origem: ${encodeURIComponent(utmBits)}`;
+      document.getElementById('waTop').href = buildWaLink(personalized);
+      document.getElementById('waMid').href = buildWaLink(personalized);
+      document.getElementById('waBottom').href = buildWaLink(personalized);
+    }
+  </script>
+</body>
+</html>
